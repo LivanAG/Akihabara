@@ -6,15 +6,18 @@ import org.springframework.boot.CommandLineRunner;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import java.math.BigDecimal;
+import java.util.List;
+
 @Configuration
 public class CargarDatosDePrueba {
 
     @Bean
     CommandLineRunner init(ProductoRepository repo) {
-        return args -> {
-            repo.save(new ProductoOtaku(null, "Figura de Luffy", "Figura", 18.00, 8));
-            repo.save(new ProductoOtaku(null, "Manga de Naruto", "Manga", 11.00, 14));
-            repo.save(new ProductoOtaku(null, "Póster de One Piece", "Poster", 5.00, 27));
-        };
+        return args -> repo.saveAll(List.of(
+                new ProductoOtaku(null, "Figura de Luffy", "Figura", new BigDecimal("18.00"), 8),
+                new ProductoOtaku(null, "Manga de Naruto", "Manga", new BigDecimal("11.00"), 14),
+                new ProductoOtaku(null, "Poster de One Piece", "Poster", new BigDecimal("5.00"), 27)
+        ));
     }
 }
